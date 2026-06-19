@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada Health Directory — Find Care Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A;
+  --navy-soft:#142B4D;
+  --navy-line: rgba(255,255,255,0.12);
+  --paper:#F6F7FA;
+  --paper-card:#FFFFFF;
+  --ink:#10182B;
+  --ink-soft:#4A5568;
+  --ink-faint:#8089A0;
+  --line:#E2E5EC;
+  --red:#E0383E;
+  --red-deep:#B82A30;
+  --red-tint:#FDECEC;
+
+  --on:#2D6A8F;     --on-tint:#E5F0F5;
+  --qc:#7B5EA7;     --qc-tint:#F0EBF8;
+  --ab:#C97B3C;     --ab-tint:#FBEEE1;
+  --bc:#3D8361;     --bc-tint:#E7F2EC;
+  --ns:#B0584F;     --ns-tint:#F8EAE8;
+  --sk:#A88B2A;     --sk-tint:#F7F1DD;
+  --pe:#5B7A9D;     --pe-tint:#E9EFF5;
+  --nb:#6E8C6A;     --nb-tint:#EBF1EA;
+  --other:#6B7280;  --other-tint:#EEEFF1;
+
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --shadow-sm: 0 1px 2px rgba(16,24,43,0.06), 0 1px 1px rgba(16,24,43,0.04);
+  --shadow-md: 0 8px 24px rgba(16,24,43,0.10), 0 2px 6px rgba(16,24,43,0.06);
+  --shadow-lg: 0 24px 64px rgba(16,24,43,0.18), 0 8px 24px rgba(16,24,43,0.10);
+
+  --display: 'Archivo Expanded', 'Barlow Condensed', sans-serif;
+  --condensed: 'Barlow Condensed', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family: var(--body);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background: var(--red); color:#fff;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+/* ---------- Skip-to-content / focus ---------- */
+.skip-link{
+  position:absolute; left:-999px; top:0; z-index:999;
+  background:var(--red); color:#fff; padding:10px 16px; border-radius: var(--r-sm);
+}
+.skip-link:focus{ left:12px; top:12px; }
+:focus-visible{ outline: 3px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================================
+   EMERGENCY BAR
+   ============================================================ */
+.emergency-bar{
+  background: var(--red);
+  color:#fff;
+  font-family: var(--condensed);
+  font-weight:600;
+  font-size: 14.5px;
+  letter-spacing: 0.01em;
+  padding: 9px 20px;
+  display:flex; align-items:center; justify-content:center;
+  gap: 10px;
+  text-align:center;
+  flex-wrap: wrap;
+}
+.emergency-bar strong{ font-weight:700; }
+.emergency-bar .dot{ opacity:0.6; }
+
+/* ============================================================
+   HEADER / SEARCH
+   ============================================================ */
+.topbar{
+  background: var(--navy);
+  color:#fff;
+  position: sticky;
+  top:0;
+  z-index: 100;
+  border-bottom: 1px solid var(--navy-line);
+}
+.topbar-inner{
+  max-width: 1280px;
+  margin:0 auto;
+  padding: 16px 28px;
+  display:flex;
+  align-items:center;
+  gap: 28px;
+}
+.brand{
+  display:flex; align-items:center; gap:11px;
+  flex-shrink:0;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background: linear-gradient(155deg, var(--red), var(--red-deep));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow: 0 2px 8px rgba(224,56,62,0.4);
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.05; }
+.brand-text .t1{ font-family: var(--display); font-weight:700; font-size:16.5px; letter-spacing:0.01em; }
+.brand-text .t2{ font-family: var(--condensed); font-weight:500; font-size:11.5px; color:#A7B4CC; letter-spacing:0.04em; text-transform:uppercase; }
+
+.search-wrap{
+  flex:1;
+  max-width: 640px;
+  position:relative;
+}
+.search-input{
+  width:100%;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 12px 20px 12px 44px;
+  color:#fff;
+  font-size:15px;
+  font-family:var(--body);
+  transition: background .15s, border-color .15s;
+}
+.search-input::placeholder{ color: #8B98B4; }
+.search-input:focus{
+  background: rgba(255,255,255,0.13);
+  border-color: var(--red);
+  outline:none;
+}
+.search-icon{
+  position:absolute; left:16px; top:50%; transform:translateY(-50%);
+  color:#8B98B4; pointer-events:none;
+}
+.search-clear{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,0.12); border:none; color:#fff;
+  width:26px;height:26px;border-radius:50%;
+  display:none; align-items:center; justify-content:center;
+  font-size:14px;
+}
+.search-clear.show{ display:flex; }
+
+.topbar-stats{
+  display:flex; gap:22px; flex-shrink:0;
+}
+.topbar-stat{ text-align:right; line-height:1.1; }
+.topbar-stat .num{ font-family:var(--display); font-weight:700; font-size:19px; }
+.topbar-stat .lbl{ font-family:var(--condensed); font-size:10.5px; color:#8B98B4; text-transform:uppercase; letter-spacing:0.05em; }
+
+@media (max-width: 880px){
+  .topbar-stats{ display:none; }
+  .topbar-inner{ flex-wrap:wrap; gap:12px; padding:13px 18px; }
+  .brand{ flex: 1 1 auto; }
+  .search-wrap{ flex: 1 1 100%; max-width:none; order:3; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  background: radial-gradient(ellipse 120% 100% at 50% -20%, var(--navy-soft) 0%, var(--navy) 55%, #081428 100%);
+  color:#fff;
+  padding: 56px 28px 0;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1280px; margin:0 auto;
+  display:grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  font-family:var(--condensed); font-weight:600; font-size:13px;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:#FF8E8E;
+  display:flex; align-items:center; gap:8px;
+  margin-bottom:18px;
+}
+.hero-eyebrow .pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 0 0 rgba(224,56,62,0.7);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(224,56,62,0.55); }
+  70%{ box-shadow:0 0 0 9px rgba(224,56,62,0); }
+  100%{ box-shadow:0 0 0 0 rgba(224,56,62,0); }
+}
+.hero h1{
+  font-family: var(--display);
+  font-weight:800;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height:1.04;
+  letter-spacing:-0.01em;
+  margin: 0 0 18px;
+}
+.hero h1 .accent{ color:#FF8E8E; }
+.hero p.lede{
+  font-family:var(--body); font-size:17px; line-height:1.6;
+  color:#B9C3DA; max-width:520px; margin:0 0 28px;
+}
+.hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn{
+  font-family:var(--condensed); font-weight:600; font-size:15px;
+  padding: 13px 22px; border-radius: 999px; border:none;
+  display:inline-flex; align-items:center; gap:8px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn-primary{ background:var(--red); color:#fff; box-shadow: 0 6px 18px rgba(224,56,62,0.35); }
+.btn-primary:hover{ box-shadow: 0 10px 24px rgba(224,56,62,0.45); }
+.btn-ghost{ background: rgba(255,255,255,0.08); color:#fff; border:1.5px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover{ background: rgba(255,255,255,0.14); }
+
+.hero-map-frame{
+  background: rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-xl);
+  padding: 18px;
+  position:relative;
+}
+.hero-map-frame .map-caption{
+  font-family:var(--condensed); font-size:12px; color:#8B98B4;
+  text-align:center; margin-top:8px; letter-spacing:0.02em;
+}
+#canada-map{ width:100%; height:auto; display:block; }
+.map-dot{ cursor:pointer; transition: r .15s ease, opacity .15s ease; }
+.map-dot:hover{ opacity:0.85; }
+.map-dot-label{
+  font-family:var(--condensed); font-size:9.5px; font-weight:600;
+  fill:#fff; opacity:0; pointer-events:none; transition:opacity .15s;
+}
+.map-province{ transition: fill .2s; cursor:pointer; }
+.map-province:hover{ filter: brightness(1.25); }
+
+.hero-bg-grid{
+  position:absolute; inset:0; opacity:0.05; z-index:1;
+  background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 30% 30%, black, transparent 70%);
+}
+
+@media (max-width: 980px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .hero{ padding-top:40px; }
+}
+
+/* ============================================================
+   QUICK FILTER STRIP
+   ============================================================ */
+.filter-strip{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position: sticky; top: 0px;
+  z-index: 90;
+}
+.filter-strip-inner{
+  max-width:1280px; margin:0 auto; padding: 14px 28px;
+  display:flex; align-items:center; gap:12px; overflow-x:auto;
+  scrollbar-width:none;
+}
+.filter-strip-inner::-webkit-scrollbar{ display:none; }
+.filter-label{
+  font-family:var(--condensed); font-weight:600; font-size:12.5px;
+  color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.05em;
+  flex-shrink:0; padding-right:4px;
+}
+.chip{
+  font-family:var(--condensed); font-weight:600; font-size:13.5px;
+  padding: 7px 15px; border-radius:999px;
+  border:1.5px solid var(--line);
+  background:#fff; color:var(--ink-soft);
+  flex-shrink:0; white-space:nowrap;
+  display:flex; align-items:center; gap:6px;
+  transition: all .12s;
+}
+.chip:hover{ border-color: var(--ink-faint); }
+.chip.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.chip .dot{ width:8px;height:8px;border-radius:50%; }
+.chip-sep{ width:1px; height:20px; background:var(--line); flex-shrink:0; margin:0 4px; }
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main-wrap{ max-width:1280px; margin:0 auto; padding: 28px 28px 80px; display:grid; grid-template-columns: 280px 1fr; gap:28px; }
+@media (max-width: 980px){ .main-wrap{ grid-template-columns:1fr; } }
+
+/* ---- Sidebar ---- */
+.sidebar{ display:flex; flex-direction:column; gap:18px; }
+.side-card{
+  background:#fff; border:1px solid var(--line); border-radius: var(--r-lg);
+  padding:18px;
+}
+.side-card h3{
+  font-family:var(--condensed); font-weight:700; font-size:13px;
+  text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint);
+  margin:0 0 12px;
+}
+.prov-list{ display:flex; flex-direction:column; gap:3px; }
+.prov-row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 10px; border-radius:var(--r-sm);
+  font-size:14px; color:var(--ink-soft); font-weight:500;
+  cursor:pointer; transition: background .12s;
+}
+.prov-row:hover{ background:var(--paper); }
+.prov-row.active{ background: var(--navy); color:#fff; }
+.prov-row .left{ display:flex; align-items:center; gap:9px; }
+.prov-row .sw{ width:10px;height:10px;border-radius:3px; flex-shrink:0; }
+.prov-row .count{
+  font-family:var(--mono); font-size:12px; font-weight:600;
+  background: var(--paper); color:var(--ink-faint);
+  padding:2px 8px; border-radius:999px;
+}
+.prov-row.active .count{ background: rgba(255,255,255,0.18); color:#fff; }
+
+.cat-list{ display:flex; flex-direction:column; gap:2px; }
+.cat-row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:7px 10px; border-radius:var(--r-sm);
+  font-size:13.5px; color:var(--ink-soft);
+  cursor:pointer; transition: background .12s;
+}
+.cat-row:hover{ background:var(--paper); }
+.cat-row.active{ background: var(--red-tint); color: var(--red-deep); font-weight:600; }
+.cat-row .count{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); }
+.cat-row.active .count{ color: var(--red-deep); }
+
+.reset-btn{
+  width:100%; margin-top:8px;
+  font-family:var(--condensed); font-weight:600; font-size:13px;
+  padding:9px; border-radius:var(--r-sm);
+  background: var(--paper); border:1px solid var(--line); color:var(--ink-soft);
+  text-align:center;
+}
+.reset-btn:hover{ background:var(--line); }
+
+.sidebar-sticky{ position:sticky; top: 88px; }
+
+/* ---- Results area ---- */
+.results-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  margin-bottom:18px; flex-wrap:wrap; gap:10px;
+}
+.results-count{
+  font-family:var(--display); font-weight:700; font-size:22px;
+}
+.results-count span{ color: var(--red); }
+.sort-select{
+  font-family:var(--condensed); font-weight:600; font-size:13px;
+  border:1.5px solid var(--line); border-radius:999px;
+  padding:7px 14px; background:#fff; color:var(--ink-soft);
+}
+
+.results-grid{
+  display:grid; grid-template-columns: repeat(2, 1fr); gap:14px;
+}
+@media (max-width: 720px){ .results-grid{ grid-template-columns:1fr; } }
+
+.card{
+  background:#fff; border:1px solid var(--line); border-radius: var(--r-lg);
+  padding:18px; display:flex; flex-direction:column; gap:11px;
+  transition: box-shadow .15s, transform .15s, border-color .15s;
+  position:relative;
+  animation: cardIn .35s ease both;
+}
+@keyframes cardIn{
+  from{ opacity:0; transform: translateY(10px); }
+  to{ opacity:1; transform:none; }
+}
+.card:hover{ box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: transparent; }
+.card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.card-badge{
+  font-family:var(--condensed); font-weight:600; font-size:11px;
+  text-transform:uppercase; letter-spacing:0.03em;
+  padding:4px 9px; border-radius:6px; white-space:nowrap;
+}
+.card h4{
+  font-family:var(--body); font-weight:700; font-size:16px; line-height:1.3;
+  margin:0; color:var(--ink);
+}
+.card .addr{
+  display:flex; gap:7px; align-items:flex-start;
+  font-size:13.5px; color:var(--ink-soft); line-height:1.45;
+}
+.card .addr svg{ flex-shrink:0; margin-top:2px; color:var(--ink-faint); }
+.card-foot{
+  display:flex; gap:8px; margin-top:auto; padding-top:4px;
+}
+.card-foot a{
+  flex:1; text-align:center;
+  font-family:var(--condensed); font-weight:600; font-size:12.5px;
+  padding:8px 10px; border-radius: var(--r-sm);
+  display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.foot-directions{ background: var(--navy); color:#fff; }
+.foot-directions:hover{ background: var(--navy-soft); }
+.foot-copy{ background: var(--paper); color:var(--ink-soft); border:1px solid var(--line); }
+.foot-copy:hover{ background: var(--line); }
+
+.prov-pin{
+  position:absolute; top:18px; right:18px;
+  font-family:var(--mono); font-size:10.5px; font-weight:600;
+  color:var(--ink-faint); letter-spacing:0.04em;
+}
+
+.empty-state{
+  grid-column: 1 / -1;
+  text-align:center; padding: 70px 20px;
+  color: var(--ink-faint);
+}
+.empty-state .big{ font-size:42px; margin-bottom:10px; }
+.empty-state h4{ font-family:var(--display); font-size:19px; color:var(--ink); margin:0 0 6px; }
+.empty-state p{ font-size:14px; margin:0 0 16px; }
+
+/* ============================================================
+   DATA NOTE / FOOTER
+   ============================================================ */
+.data-note{
+  max-width:1280px; margin: 0 auto 0; padding: 0 28px 30px;
+}
+.data-note-box{
+  background: #FFF8EC; border:1px solid #F3DFB3; border-radius: var(--r-md);
+  padding:14px 18px; font-size:13px; color:#7A5B17; line-height:1.5;
+  display:flex; gap:10px; align-items:flex-start;
+}
+.data-note-box svg{ flex-shrink:0; margin-top:2px; }
+
+.site-footer{
+  background: var(--navy); color:#A7B4CC;
+  padding: 36px 28px 28px;
+  font-size:13px;
+}
+.footer-inner{ max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+.footer-inner .fbrand{ display:flex; align-items:center; gap:9px; color:#fff; font-family:var(--display); font-weight:700; font-size:14px; }
+
+/* ============================================================
+   DETAIL MODAL
+   ============================================================ */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(11,31,58,0.55);
+  backdrop-filter: blur(3px);
+  display:none; align-items:center; justify-content:center;
+  z-index:200; padding:20px;
+}
+.modal-overlay.show{ display:flex; }
+.modal-box{
+  background:#fff; border-radius: var(--r-xl); max-width:480px; width:100%;
+  padding:28px; box-shadow: var(--shadow-lg);
+  animation: modalIn .18s ease;
+}
+@keyframes modalIn{ from{ opacity:0; transform: translateY(8px) scale(0.98); } to{ opacity:1; transform:none; } }
+.modal-close{
+  position:absolute; top:18px; right:18px;
+  background:var(--paper); border:none; width:30px;height:30px;border-radius:50%;
+  display:flex; align-items:center; justify-content:center; color:var(--ink-soft);
+}
+.modal-box{ position:relative; }
+.modal-box .card-badge{ margin-bottom:14px; }
+.modal-box h3{ font-family:var(--body); font-size:21px; font-weight:700; margin:0 0 14px; line-height:1.3; }
+.modal-row{ display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
+.modal-row svg{ color:var(--ink-faint); flex-shrink:0; margin-top:2px; }
+.modal-row .label{ color:var(--ink-faint); font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; font-family:var(--condensed); font-weight:600; display:block; margin-bottom:2px;}
+.modal-actions{ display:flex; gap:10px; margin-top:18px; }
+.modal-actions a, .modal-actions button{ flex:1; }
+
+/* category color helper classes generated via JS inline styles */
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="emergency-bar">
+  <span>🚨 <strong>Life-threatening emergency?</strong> Call <strong>911</strong> immediately</span>
+  <span class="dot">•</span>
+  <span>This directory is for locating facilities — it is not a substitute for emergency dispatch</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 17 7.5 20.7 12 22C16.5 20.7 20 17 20 12V6L12 2Z" fill="white" fill-opacity="0.95"/><path d="M12 7V17M7 12H17" stroke="#E0383E" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="t1">Canada Health Directory</span>
+        <span class="t2">Find Care Fast</span>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="searchInput" class="search-input" type="text" placeholder="Search by hospital name, city, or province…" autocomplete="off" aria-label="Search facilities">
+      <button id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
+    </div>
+    <div class="topbar-stats">
+      <div class="topbar-stat"><div class="num" id="statTotal">144</div><div class="lbl">Listings</div></div>
+      <div class="topbar-stat"><div class="num" id="statCities">52</div><div class="lbl">Cities</div></div>
+      <div class="topbar-stat"><div class="num" id="statProv">8</div><div class="lbl">Provinces</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="pulse"></span> 144 facilities · coast to coast</div>
+      <h1>Every hospital,<br>clinic & care site<br><span class="accent">in one place.</span></h1>
+      <p class="lede">Built for the moment you actually need it — fast search, a live map, and one-tap directions to hospitals, clinics, dental practices and health networks across Canada.</p>
+      <div class="hero-actions">
+        <a href="#main" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Start searching
+        </a>
+        <a href="#map-section" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-13l6 3m0 13l5.447-2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m0 13V7m0 0L9 4"/></svg>
+          Explore the map
+        </a>
+      </div>
+    </div>
+    <div class="hero-map-frame" id="map-section">
+      <svg id="canada-map" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="map-caption">Bubble size = number of listings in that city · click to filter</div>
+    </div>
+  </div>
+</section>
+
+<nav class="filter-strip" aria-label="Quick filters">
+  <div class="filter-strip-inner" id="quickFilters"></div>
+</nav>
+
+<main id="main" class="main-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <div class="side-card">
+        <h3>Province</h3>
+        <div class="prov-list" id="provList"></div>
+      </div>
+      <div class="side-card">
+        <h3>Facility Type</h3>
+        <div class="cat-list" id="catList"></div>
+      </div>
+      <button class="reset-btn" id="resetBtn">Reset all filters</button>
+    </div>
+  </aside>
+
+  <section>
+    <div class="results-head">
+      <div class="results-count"><span id="resultCount">144</span> facilities found</div>
+      <select class="sort-select" id="sortSelect">
+        <option value="name">Sort: Name (A–Z)</option>
+        <option value="city">Sort: City (A–Z)</option>
+        <option value="province">Sort: Province</option>
+        <option value="category">Sort: Type</option>
+      </select>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </section>
+</main>
+
+<div class="data-note">
+  <div class="data-note-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    <span>This directory was rebuilt from an imported facility list — city and province values were corrected, standardized, and geocoded for navigation. A small number of entries may still need verification (duplicate listings for the same site, or addresses without a unit/suite number). Always confirm details directly with the facility before relying on them in an emergency.</span>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="fbrand">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 17 7.5 20.7 12 22C16.5 20.7 20 17 20 12V6L12 2Z" fill="#E0383E"/></svg>
+      Canada Health Directory
+    </div>
+    <div>Built for fast, calm navigation when it matters. Not affiliated with any government health authority.</div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+
+<script id="data-script" type="application/json">[{"name": "GRAND RIVER - FREEPORT HEALTH CENTRE", "address": "3570 E KING STREET", "city": "Kitchener", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Grand River - Freeport Health Centre", "lat": 43.4516, "lon": -80.4925}, {"name": "GRAND RIVER HOSPITAL", "address": "835 KING STREET WEST", "city": "Kitchener", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Grand River Hospital", "lat": 43.4516, "lon": -80.4925}, {"name": "GRAND RIVER REGIONAL CANCER CENTRE", "address": "835 W KING STREET", "city": "Kitchener", "province": "Ontario", "country": "Canada", "category": "Cancer Centre", "display_name": "Grand River Regional Cancer Centre", "lat": 43.4516, "lon": -80.4925}, {"name": "HOPITAL DU SACRE COEUR DE MONTREAL", "address": "5400 BOULEVARD GOUIN OUEST", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital du Sacre Coeur de Montreal", "lat": 45.5019, "lon": -73.5674}, {"name": "HOPITAL NOTRE DAME DU CHUM", "address": "1560, RUE SHERBROOKE EST", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital Notre Dame du Chum", "lat": 45.5019, "lon": -73.5674}, {"name": "HOPITAL ST LUC DU CHUM", "address": "1058 RUE SAINT-DENIS", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital St Luc du Chum", "lat": 45.5019, "lon": -73.5674}, {"name": "HOTEL DIEU DU CHUM", "address": "3840, RUE ST, URBAIN", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hotel Dieu du Chum", "lat": 45.5019, "lon": -73.5674}, {"name": "ORTHOPAEDIC AND ARTHRITIC HOSPITAL", "address": "43 WELLESLEY STREET E", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Orthopaedic and Arthritic Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "PRINCESS MARGARET HOSPITAL", "address": "CENTREVILLE, SHIRLEY STREET", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Princess Margaret Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "QUEEN ELIZABETH II HEALTH SCIENCES CENTER", "address": "1278 TOWER ROAD", "city": "Halifax", "province": "Nova Scotia", "country": "Canada", "category": "Hospital", "display_name": "Queen Elizabeth II Health Sciences Center", "lat": 44.6488, "lon": -63.5752}, {"name": "SIR MORTIMER B DAVIS JEWISH GENERAL HOSPITAL", "address": "3755 COTE STE, CATHERINE", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Sir Mortimer B Davis Jewish General Hospital", "lat": 45.5019, "lon": -73.5674}, {"name": "SUNNYBROOK HEALTH SCIENCES CENTRE", "address": "2075 BAYVIEW AVENUE", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Sunnybrook Health Sciences Centre", "lat": 43.6532, "lon": -79.3832}, {"name": "TORONTO GENERAL HOSPITAL", "address": "200 ELIZABETH STREET", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Toronto General Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "TORONTO WESTERN HOSPITAL", "address": "399 BATHURST STREET", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Toronto Western Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "WOMENS COLLEGE AMBULATORY CARE CENTRE", "address": "76 GRENVILLE STREET", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Women's & Maternity", "display_name": "Womens College Ambulatory Care Centre", "lat": 43.6532, "lon": -79.3832}, {"name": "NHS-St Catharines Site", "address": "1200 Fourth Avenue", "city": "St. Catharines", "province": "Ontario", "country": "Canada", "category": "Other Healthcare Provider", "display_name": "NHS-St Catharines Site", "lat": 43.1594, "lon": -79.2469}, {"name": "Vancouver Coastal Health", "address": "Vancouver General Hospital Finance Vancouver Coastal Health 899 12th Avenue W,", "city": "Vancouver", "province": "British Columbia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Vancouver Coastal Health", "lat": 49.2827, "lon": -123.1207}, {"name": "The Ottawa Hospital", "address": "501 Smyth Road", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "The Ottawa Hospital", "lat": 45.4215, "lon": -75.6972}, {"name": "Mount Sinai Hospital", "address": "Joseph and Wolf Lebovic Health Complex 600 University Avenue", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Mount Sinai Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "Halton Healthcare Services", "address": "327 Reynolds Street Oakville", "city": "Oakville", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Halton Healthcare Services", "lat": 43.4675, "lon": -79.6877}, {"name": "Neuphysio Rehabilitation", "address": "131 Whamcliffle Rd S Suite A", "city": "London", "province": "Ontario", "country": "Canada", "category": "Rehab / Physiotherapy", "display_name": "Neuphysio Rehabilitation", "lat": 42.9849, "lon": -81.2453}, {"name": "Mississauga Wellness Inc", "address": "Unit 5, 5030 Tenth Line", "city": "Mississauga", "province": "Ontario", "country": "Canada", "category": "Wellness Centre", "display_name": "Mississauga Wellness Inc", "lat": 43.589, "lon": -79.6441}, {"name": "Cambrian Dental Centre", "address": "77 Great Northern Road", "city": "Sault Ste Marie", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Cambrian Dental Centre", "lat": 46.5136, "lon": -84.3358}, {"name": "Trillium Health Partners", "address": "160 Sherway Drive Etobicoke", "city": "Etobicoke", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Trillium Health Partners", "lat": 43.6205, "lon": -79.5132}, {"name": "Association of Physician", "address": "Royal Victoria Hospital 687 Pine Avenue West", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Other Healthcare Provider", "display_name": "Association of Physician", "lat": 45.5019, "lon": -73.5674}, {"name": "Michalski, Medicine Professional Corporation", "address": "111 Main St. West Ontario", "city": "North Bay", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Michalski, Medicine Professional Corporation", "lat": 46.3091, "lon": -79.4608}, {"name": "CHUM Hotel Dieu", "address": "3840 Saint Urbain", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHUM Hotel Dieu", "lat": 45.5019, "lon": -73.5674}, {"name": "Windsor Regional Hospital", "address": "1995 Lens Avenue Metropolitan Campus Ontario", "city": "Windsor", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Windsor Regional Hospital", "lat": 42.3149, "lon": -83.0364}, {"name": "Hopital du Saint-Sacrement", "address": "1050 Chemin Sainte-Foy", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital du Saint-Sacrement", "lat": 46.8139, "lon": -71.208}, {"name": "Nephrology Partners Of Ottawa", "address": "Suite 30 Riverside Medical Building", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Nephrology Partners Of Ottawa", "lat": 45.4215, "lon": -75.6972}, {"name": "Health PEI", "address": "16 Garfield Street", "city": "Charlottetown", "province": "Prince Edward Island", "country": "Canada", "category": "Health Authority / Network", "display_name": "Health PEI", "lat": 46.2382, "lon": -63.1311}, {"name": "Covenant Health - Banff Mineral Springs Hospital", "address": "305 Lynx Street", "city": "Banff", "province": "Alberta", "country": "Canada", "category": "Hospital", "display_name": "Covenant Health - Banff Mineral Springs Hospital", "lat": 51.1784, "lon": -115.5708}, {"name": "Arbour Estates Dental Health", "address": "18 Arbour Lake Way NW", "city": "Calgary", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "Arbour Estates Dental Health", "lat": 51.0447, "lon": -114.0719}, {"name": "CUSM / MUHC Hopital General de Montreal", "address": "2155 Rue Guy Bureau 950", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CUSM / MUHC Hopital General de Montreal", "lat": 45.5019, "lon": -73.5674}, {"name": "Viewpoint Medical", "address": "1200 W 73rd Ave Suite 606", "city": "Vancouver", "province": "British Columbia", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Viewpoint Medical", "lat": 49.2827, "lon": -123.1207}, {"name": "Canadian Dental Association", "address": "1815 Alta Vista Drive Ontario", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Canadian Dental Association", "lat": 45.4215, "lon": -75.6972}, {"name": "Bloor Dental Clinic", "address": "844 Bathurst St", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Bloor Dental Clinic", "lat": 43.6532, "lon": -79.3832}, {"name": "Chester Pharmacy Ltd,", "address": "3785 HWY N 03 Po Box 200 Chester", "city": "Chester", "province": "Nova Scotia", "country": "Canada", "category": "Pharmacy", "display_name": "Chester Pharmacy Ltd", "lat": 44.5414, "lon": -64.238}, {"name": "Emergency Medicine Assoc - UCC", "address": "St. Joseph's Hospital 268 Grosvenor Street Rm BO-687", "city": "London", "province": "Ontario", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Emergency Medicine Assoc - UCC", "lat": 42.9849, "lon": -81.2453}, {"name": "Rouge Valley Health System", "address": "2867 Ellesmere Road Ontario", "city": "Scarborough", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Rouge Valley Health System", "lat": 43.7764, "lon": -79.2318}, {"name": "Humber River Hospital", "address": "Humber River Hospital 1235 Wilson Avenue Ontario", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Humber River Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "False Creek Surgical Centre", "address": "6th Floor, 555 West 8th Avenue", "city": "Vancouver", "province": "British Columbia", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "False Creek Surgical Centre", "lat": 49.2827, "lon": -123.1207}, {"name": "Rosedale Wellness Centre", "address": "120 Bloor Street East, Suite 105", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Wellness Centre", "display_name": "Rosedale Wellness Centre", "lat": 43.6532, "lon": -79.3832}, {"name": "St Lawrence Medical Clinic - Morrisburg Clinic", "address": "36 Ottawa Street, Po Box 772", "city": "Morrisburg", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "St Lawrence Medical Clinic - Morrisburg Clinic", "lat": 44.9089, "lon": -75.1858}, {"name": "Sault Area Hospital", "address": "750 Great Northern Road", "city": "Sault Ste Marie", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Sault Area Hospital", "lat": 46.5136, "lon": -84.3358}, {"name": "Hopital General Juif-Sir Mortimer B. Davis", "address": "3755 Côte-Sainte-Catherine Road Suite B 114 Montreal", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital General Juif-Sir Mortimer B. Davis", "lat": 45.5019, "lon": -73.5674}, {"name": "Queen Street Obstetrical Associates", "address": "202-610 Queen St", "city": "Saskatoon", "province": "Saskatchewan", "country": "Canada", "category": "Women's & Maternity", "display_name": "Queen Street Obstetrical Associates", "lat": 52.1332, "lon": -106.67}, {"name": "Farid Shodjaee", "address": "3 Claremont Drive", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Farid Shodjaee", "lat": 45.4215, "lon": -75.6972}, {"name": "North Cumberland Memorial Hospital", "address": "19428 Highway #2, R.R. #6", "city": "Amherst", "province": "Nova Scotia", "country": "Canada", "category": "Hospital", "display_name": "North Cumberland Memorial Hospital", "lat": 45.8163, "lon": -64.2114}, {"name": "Sunnybrook Anaesthesia Department", "address": "2075 Bayview Ave. M3-200", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Anesthesia Group", "display_name": "Sunnybrook Anaesthesia Department", "lat": 43.6532, "lon": -79.3832}, {"name": "Montfort Hospital", "address": "713 Montreal Road Ontario", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Montfort Hospital", "lat": 45.4215, "lon": -75.6972}, {"name": "Etobicoke Hospital Campus", "address": "101 Humber College Boulevard Ontario", "city": "Etobicoke", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Etobicoke Hospital Campus", "lat": 43.6205, "lon": -79.5132}, {"name": "Hamilton Prosthetics and Orthotics of London", "address": "450 Hamilton Road", "city": "London", "province": "Ontario", "country": "Canada", "category": "Rehab / Physiotherapy", "display_name": "Hamilton Prosthetics and Orthotics of London", "lat": 42.9849, "lon": -81.2453}, {"name": "Tailor Drugs Limited", "address": "Shoppers Drug Mart No 807 20 Bloor Street East Ontario", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Pharmacy", "display_name": "Tailor Drugs Limited", "lat": 43.6532, "lon": -79.3832}, {"name": "Centre Dentaire de la Cité Verte", "address": "1200, Rue des Soeurs du Bon Pasteur Suite 210", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Dental", "display_name": "Centre Dentaire de la Cité Verte", "lat": 46.8139, "lon": -71.208}, {"name": "Alexandra Marine and General Hospital", "address": "120 Napier Street", "city": "Goderich", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Alexandra Marine and General Hospital", "lat": 43.7448, "lon": -81.7202}, {"name": "Brittany Glen Medical Centre", "address": "102 5602 Tenth Line West", "city": "Mississauga", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Brittany Glen Medical Centre", "lat": 43.589, "lon": -79.6441}, {"name": "Emergency Medical Care", "address": "239 Brownlow Avenue", "city": "Dartmouth", "province": "Nova Scotia", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Emergency Medical Care", "lat": 44.6701, "lon": -63.5675}, {"name": "Somnicare", "address": "Montreal General Hospital 1650 Cedar Ave Room D.10-144", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Somnicare", "lat": 45.5019, "lon": -73.5674}, {"name": "Queensway Carleton Hospital", "address": "Queensway Carleton Hospital 3045 Baseline Road", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Queensway Carleton Hospital", "lat": 45.4215, "lon": -75.6972}, {"name": "UHN-MSH Clinical Anesthesia Associates", "address": "2108-700 Bay Street Box 158", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Anesthesia Group", "display_name": "UHN-MSH Clinical Anesthesia Associates", "lat": 43.6532, "lon": -79.3832}, {"name": "CHU De Quebec-Hopital de L Enfant Jesus", "address": "1401, 18E Rue", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHU De Quebec-Hopital de L Enfant Jesus", "lat": 46.8139, "lon": -71.208}, {"name": "London Health Sciences Centre", "address": "339 Windermere Rd Ontario", "city": "London", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "London Health Sciences Centre", "lat": 42.9849, "lon": -81.2453}, {"name": "AVH - Valley Regional Hospital", "address": "150 Exhibition Street", "city": "Kentville", "province": "Nova Scotia", "country": "Canada", "category": "Hospital", "display_name": "AVH - Valley Regional Hospital", "lat": 45.0772, "lon": -64.4972}, {"name": "Dr Tara Tappuni Dentistry Professional Co", "address": "102A 370 Steeles Ave", "city": "Thornhill", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Dr Tara Tappuni Dentistry Professional Co", "lat": 43.8156, "lon": -79.4218}, {"name": "Women's Ultrasound Clinic", "address": "152 Cleopatra Dr", "city": "Nepean", "province": "Ontario", "country": "Canada", "category": "Imaging / Radiology", "display_name": "Women's Ultrasound Clinic", "lat": 45.3494, "lon": -75.7494}, {"name": "Centre de Santé et de Services Sociaux de Trois-Rivières", "address": "Trois-Rivières", "city": "Trois-Rivières", "province": "Quebec", "country": "Canada", "category": "Health Authority / Network", "display_name": "Centre de Santé et de Services Sociaux de Trois-Rivières", "lat": 46.3432, "lon": -72.5432}, {"name": "Plexo Inc.", "address": "6100 Du Boise", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Other Healthcare Provider", "display_name": "Plexo Inc.", "lat": 45.5019, "lon": -73.5674}, {"name": "Leduc Dental Centre", "address": "#31-5201 50 Street", "city": "Leduc", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "Leduc Dental Centre", "lat": 53.2599, "lon": -113.551}, {"name": "Royal Victoria Regional Health Centre", "address": "201 Georgian Drive, Barrie", "city": "Barrie", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Royal Victoria Regional Health Centre", "lat": 44.3894, "lon": -79.6903}, {"name": "Rocky Mountain Emergency Services", "address": "78 Kincora Park NW", "city": "Calgary", "province": "Alberta", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Rocky Mountain Emergency Services", "lat": 51.0447, "lon": -114.0719}, {"name": "OHRIA Ottawa", "address": "751 Parkdale Ave 502", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Other Healthcare Provider", "display_name": "OHRIA Ottawa", "lat": 45.4215, "lon": -75.6972}, {"name": "CHEO - Children's Hospital of Eastern Ontario", "address": "401 Smyth Rd", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "CHEO - Children's Hospital of Eastern Ontario", "lat": 45.4215, "lon": -75.6972}, {"name": "CHUM-Centre Hospitalier de l Universite de Montreal", "address": "Hotel Dieu 3840 rue Saint Urbain Montreal", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHUM-Centre Hospitalier de l Universite de Montreal", "lat": 45.5019, "lon": -73.5674}, {"name": "Pacific Centre For Reproductive Medicine INC", "address": "4601 Canada Way", "city": "Burnaby", "province": "British Columbia", "country": "Canada", "category": "Women's & Maternity", "display_name": "Pacific Centre For Reproductive Medicine INC", "lat": 49.2488, "lon": -122.9805}, {"name": "IRM Quebec - Centre Medical Mailloux", "address": "1900, avenue Mailloux Bureau 225", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Imaging / Radiology", "display_name": "IRM Quebec - Centre Medical Mailloux", "lat": 46.8139, "lon": -71.208}, {"name": "Denis. Garneau, Panic, Synnott et Associes", "address": "Complexe Sante Rockland MD 100, ch. Rockland, Suite 100 Ville Mont Royal", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Denis. Garneau, Panic, Synnott et Associes", "lat": 45.5019, "lon": -73.5674}, {"name": "St Joseph's Health Care London", "address": "St. Joseph's Hospital 268 Grosvenor Street", "city": "London", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "St Joseph's Health Care London", "lat": 42.9849, "lon": -81.2453}, {"name": "Riverbend Square Dental Centre", "address": "210, 596 Riverbend Square", "city": "Edmonton", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "Riverbend Square Dental Centre", "lat": 53.5461, "lon": -113.4938}, {"name": "Deck Dentistry", "address": "265 St George Street, Box 788", "city": "Mitchell", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Deck Dentistry", "lat": 43.4659, "lon": -81.2003}, {"name": "Horizon Health Network", "address": "PO BOX 9000", "city": "Fredericton", "province": "New Brunswick", "country": "Canada", "category": "Health Authority / Network", "display_name": "Horizon Health Network", "lat": 45.9636, "lon": -66.6431}, {"name": "CHUQ - L'Hopital Saint-Francois d'Assise", "address": "10 Rue de l'Espinay", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHUQ - L'Hopital Saint-Francois d'Assise", "lat": 46.8139, "lon": -71.208}, {"name": "Provincial Health Services Authority", "address": "1795 Willingdon Avenue", "city": "Burnaby", "province": "British Columbia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Provincial Health Services Authority", "lat": 49.2488, "lon": -122.9805}, {"name": "Jewish General Hospital", "address": "3755 Côte-Sainte-Catherine Road", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Jewish General Hospital", "lat": 45.5019, "lon": -73.5674}, {"name": "Chus- service De La Comtabilite", "address": "500 Rue Murray Suite 300 , Quebec", "city": "Sherbrooke", "province": "Quebec", "country": "Canada", "category": "Other Healthcare Provider", "display_name": "Chus- service De La Comtabilite", "lat": 45.4042, "lon": -71.8929}, {"name": "McGill University Health Centre", "address": "1650, Avenue Cedar", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "McGill University Health Centre", "lat": 45.5019, "lon": -73.5674}, {"name": "Ottawa Hospital Emergency Physicians", "address": "1053 Carling Ave", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Ottawa Hospital Emergency Physicians", "lat": 45.4215, "lon": -75.6972}, {"name": "Denison Dental", "address": "2352 Middlefield Road 104 Markham", "city": "Markham", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Denison Dental", "lat": 43.8561, "lon": -79.337}, {"name": "Marie-Claude Whittom D.M.D", "address": "150 Boul. Ste Rose Bureau 100 Quebec", "city": "Laval", "province": "Quebec", "country": "Canada", "category": "Dental", "display_name": "Marie-Claude Whittom D.M.D", "lat": 45.6066, "lon": -73.7124}, {"name": "Alberta Health Services", "address": "Box 1980 STN M Galagry Calgary", "city": "Calgary", "province": "Alberta", "country": "Canada", "category": "Health Authority / Network", "display_name": "Alberta Health Services", "lat": 51.0447, "lon": -114.0719}, {"name": "Forest Park Dental Arts", "address": "6982 Forest Park Drive Mississauga", "city": "Mississauga", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Forest Park Dental Arts", "lat": 43.589, "lon": -79.6441}, {"name": "QHC Trenton Memorial Hospital", "address": "242 King Street", "city": "Trenton", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "QHC Trenton Memorial Hospital", "lat": 44.1043, "lon": -77.576}, {"name": "Collingwood Hearing Clinic Inc", "address": "10126 Hwy 26 East RR 2 Ontario", "city": "Collingwood", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Collingwood Hearing Clinic Inc", "lat": 44.5001, "lon": -80.2168}, {"name": "Centre de Sante et de Services Sociaux d’Arthabaska et de l’Erable", "address": "5 rue des Hospitalieres Victoriaville", "city": "Victoriaville", "province": "Quebec", "country": "Canada", "category": "Health Authority / Network", "display_name": "Centre de Sante et de Services Sociaux d’Arthabaska et de l’Erable", "lat": 46.0529, "lon": -71.9692}, {"name": "Guyborough Antigonish Strait Health Authority", "address": "25 Bay street", "city": "Antigonish", "province": "Nova Scotia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Guyborough Antigonish Strait Health Authority", "lat": 45.6225, "lon": -61.9981}, {"name": "J G H Emergentologists", "address": "CP 270 Station Victoria", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "J G H Emergentologists", "lat": 45.5019, "lon": -73.5674}, {"name": "Interior Health", "address": "200-235 Lansdowne Street", "city": "Kamloops", "province": "British Columbia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Interior Health", "lat": 50.6745, "lon": -120.3273}, {"name": "IWK Health Centre", "address": "5850-5980 University Ave", "city": "Halifax", "province": "Nova Scotia", "country": "Canada", "category": "Hospital", "display_name": "IWK Health Centre", "lat": 44.6488, "lon": -63.5752}, {"name": "West Hill Dental", "address": "8002 100 Ave", "city": "Peace River", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "West Hill Dental", "lat": 56.2353, "lon": -117.2912}, {"name": "Women s Health Care Group", "address": "6382 Glen Knolls", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Women's Health Care Group", "lat": 45.4215, "lon": -75.6972}, {"name": "CHU Sainte Hustine", "address": "3175 Cote Sainte Catherine", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHU Sainte Hustine", "lat": 45.5019, "lon": -73.5674}, {"name": "Maisonneuve Rosemont", "address": "5415, boul de l'Assomption  Montreal", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Maisonneuve Rosemont", "lat": 45.5019, "lon": -73.5674}, {"name": "CHUM - Hopital Saint-Luc-Pavillon Principal", "address": "1058, rue Saint-Denis, porte 1305 Montreal", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CHUM - Hopital Saint-Luc-Pavillon Principal", "lat": 45.5019, "lon": -73.5674}, {"name": "Sports Performance Centre", "address": "167 Lakeshore Road West", "city": "Mississauga", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Sports Performance Centre", "lat": 43.589, "lon": -79.6441}, {"name": "Ottawa Hospital Region Imaging Associates -OHARIA", "address": "751 Parkdale Ave Suite 502", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Ottawa Hospital Region Imaging Associates -OHARIA", "lat": 45.4215, "lon": -75.6972}, {"name": "OCH Anaesthesia Associates", "address": "c/o Medco Services 102-28 Concourse Gate Ottawa", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Anesthesia Group", "display_name": "OCH Anaesthesia Associates", "lat": 45.4215, "lon": -75.6972}, {"name": "Anthony Wong INC", "address": "40-2245 160th Street", "city": "Surrey", "province": "British Columbia", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Anthony Wong INC", "lat": 49.1913, "lon": -122.849}, {"name": "Hopital du Sacre Coeur de Montreal", "address": "5400 Boulevard Gouin W", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital du Sacre Coeur de Montreal", "lat": 45.5019, "lon": -73.5674}, {"name": "Emergency Physician Associates", "address": "Hospital D'Ottawa Campus General 1053 Avenue Carling", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Emergency Physician Associates", "lat": 45.4215, "lon": -75.6972}, {"name": "Medical Of Ottwa University Associates", "address": "2211 Riverside Dr", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Medical Of Ottwa University Associates", "lat": 45.4215, "lon": -75.6972}, {"name": "Lakeridge Health", "address": "1 Hospital Court Oshawa", "city": "Oshawa", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Lakeridge Health", "lat": 43.8971, "lon": -78.8658}, {"name": "Children's Dental World Regina", "address": "Fareea Surtie, Dentist 600 B Victoria Ave E", "city": "Regina", "province": "Saskatchewan", "country": "Canada", "category": "Dental", "display_name": "Children's Dental World Regina", "lat": 50.4452, "lon": -104.6189}, {"name": "Hopital Maisonneuve-Rosemont", "address": "5415, boulevard de l'Assomption", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Hopital Maisonneuve-Rosemont", "lat": 45.5019, "lon": -73.5674}, {"name": "HG Medical Imaging Inc dba MedCentra", "address": "1366 Yonge St Suite 208", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Imaging / Radiology", "display_name": "HG Medical Imaging Inc dba MedCentra", "lat": 43.6532, "lon": -79.3832}, {"name": "Pediatric Anaesthesia Partnership", "address": "102/28 Concourse Gate", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Anesthesia Group", "display_name": "Pediatric Anaesthesia Partnership", "lat": 45.4215, "lon": -75.6972}, {"name": "University of Ottawa Medical Associates", "address": "2211 Riverside Dr Suite 307", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "University of Ottawa Medical Associates", "lat": 45.4215, "lon": -75.6972}, {"name": "Centre hospitalier universitaire Sainte-Justine", "address": "3175 Chemin de la Côte-Sainte-Catherine", "city": "Montreal", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Centre hospitalier universitaire Sainte-Justine", "lat": 45.5019, "lon": -73.5674}, {"name": "St Michaels Hospital", "address": "30 Bond Street Ontario", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "St Michaels Hospital", "lat": 43.6532, "lon": -79.3832}, {"name": "Ottawa Regional Perinatal Associates", "address": "6382 Glen Knolls", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Women's & Maternity", "display_name": "Ottawa Regional Perinatal Associates", "lat": 45.4215, "lon": -75.6972}, {"name": "Dr Mark Walker Dentistry Professional Corporation", "address": "231 Miller Road Box 370", "city": "Dutton", "province": "Ontario", "country": "Canada", "category": "Dental", "display_name": "Dr Mark Walker Dentistry Professional Corporation", "lat": 42.6586, "lon": -81.4992}, {"name": "Mackenzie Richmond Hill Hospital", "address": "10 Trench Street", "city": "Richmond Hill", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Mackenzie Richmond Hill Hospital", "lat": 43.8828, "lon": -79.4403}, {"name": "Cha Hotel Dieu de Levis", "address": "143 Rue Wolfe Levis", "city": "Levis", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Cha Hotel Dieu de Levis", "lat": 46.8033, "lon": -71.1778}, {"name": "Bayshore Home Health", "address": "282 Linwell Road Suite 205", "city": "St. Catharines", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Bayshore Home Health", "lat": 43.1594, "lon": -79.2469}, {"name": "Radiologie Varad", "address": "4, Complexe Desjardins, Niveau 4", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Imaging / Radiology", "display_name": "Radiologie Varad", "lat": 46.8139, "lon": -71.208}, {"name": "Peter S Yoo Prof Corp-Tofield Tooth Doctor", "address": "5111 50 St", "city": "Tofield", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "Peter S Yoo Prof Corp-Tofield Tooth Doctor", "lat": 53.3667, "lon": -112.6667}, {"name": "Civic Obstetrical Group", "address": "c/o Health Care Billing 6382 Glen Knolls", "city": "Ottawa", "province": "Ontario", "country": "Canada", "category": "Women's & Maternity", "display_name": "Civic Obstetrical Group", "lat": 45.4215, "lon": -75.6972}, {"name": "Cloud Health Ltd", "address": "Blackheath Hospital Outpatients Centre Winchester House Independents Road, Blackheath", "city": "London", "province": "Ontario", "country": "Canada", "category": "Health Authority / Network", "display_name": "Cloud Health Ltd", "lat": 42.9849, "lon": -81.2453}, {"name": "Cooperative De Travailleurs D'ambulance De L'estrie", "address": "4135 Rue Lesage", "city": "Sherbrooke", "province": "Quebec", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Cooperative De Travailleurs D'ambulance De L'estrie", "lat": 45.4042, "lon": -71.8929}, {"name": "Kingsway Emergency Agency", "address": "Room 541 CSC Bldg Royal Alexandra Hospital 10240 Kingsway Avenue, Edmonton", "city": "Edmonton", "province": "Alberta", "country": "Canada", "category": "Emergency / Ambulance Services", "display_name": "Kingsway Emergency Agency", "lat": 53.5461, "lon": -113.4938}, {"name": "Canadian Surgery Solutions", "address": "#300 - 1402 8th Ave. NW", "city": "Calgary", "province": "Alberta", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Canadian Surgery Solutions", "lat": 51.0447, "lon": -114.0719}, {"name": "Grand River Hospital", "address": "835 King Street West", "city": "Kitchener", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Grand River Hospital", "lat": 43.4516, "lon": -80.4925}, {"name": "Institut universitaire de cardiologie et de pneumologie de l'", "address": "2725 Chemin Sainte-Foy", "city": "Quebec City", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "Institut universitaire de cardiologie et de pneumologie de l'", "lat": 46.8139, "lon": -71.208}, {"name": "Dr Sonu Sharma", "address": "105-6209 50th Street", "city": "Leduc", "province": "Alberta", "country": "Canada", "category": "Clinic / Medical Group", "display_name": "Dr Sonu Sharma", "lat": 53.2599, "lon": -113.551}, {"name": "Stony Plain Dental Centre", "address": "4915B-44 Ave", "city": "Stony Plain", "province": "Alberta", "country": "Canada", "category": "Dental", "display_name": "Stony Plain Dental Centre", "lat": 53.5226, "lon": -114.0073}, {"name": "CSSSS Drummond", "address": "570 Heriot Drummondville", "city": "Drummondville", "province": "Quebec", "country": "Canada", "category": "Hospital", "display_name": "CSSSS Drummond", "lat": 45.88, "lon": -72.4818}, {"name": "St Joseph's Health Centre", "address": "30 The Queensway", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "St Joseph's Health Centre", "lat": 43.6532, "lon": -79.3832}, {"name": "Providence Health Care", "address": "1081 Burrard Street", "city": "Vancouver", "province": "British Columbia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Providence Health Care", "lat": 49.2827, "lon": -123.1207}, {"name": "The hospital for sick children", "address": "555 University Ave", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "The hospital for sick children", "lat": 43.6532, "lon": -79.3832}, {"name": "Sudbury Regional Hospital", "address": "Memorial Site, Lower Level 865 Regent St South Ontario", "city": "Sudbury", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Sudbury Regional Hospital", "lat": 46.4917, "lon": -80.993}, {"name": "Vancouver Island Health Authority", "address": "1952 Bay St", "city": "Victoria", "province": "British Columbia", "country": "Canada", "category": "Health Authority / Network", "display_name": "Vancouver Island Health Authority", "lat": 48.4284, "lon": -123.3656}, {"name": "Winchester District Memorial Hospital", "address": "566 Louise Street", "city": "Winchester", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Winchester District Memorial Hospital", "lat": 45.0833, "lon": -75.35}, {"name": "New West Skytrain Station Sedation and General Dentistry", "address": "Gissou Golpira, Dr. 243-800 Carnarvon Street", "city": "New Westminster", "province": "British Columbia", "country": "Canada", "category": "Dental", "display_name": "New West Skytrain Station Sedation and General Dentistry", "lat": 49.2057, "lon": -122.911}, {"name": "University of Alberta Hospital", "address": "8440-112 Street Edmonton", "city": "Edmonton", "province": "Alberta", "country": "Canada", "category": "Hospital", "display_name": "University of Alberta Hospital", "lat": 53.5461, "lon": -113.4938}, {"name": "Sunnybrook Health Sciences Centre", "address": "2075 Bayview Ave Room EG 33 Ontario", "city": "Toronto", "province": "Ontario", "country": "Canada", "category": "Hospital", "display_name": "Sunnybrook Health Sciences Centre", "lat": 43.6532, "lon": -79.3832}]</script>
+<script>
+const RAW_DATA = JSON.parse(document.getElementById('data-script').textContent);
+
+// ---------------- Province visual config ----------------
+const PROV_CONFIG = {
+  'Ontario':              { abbr:'ON', color:'var(--on)', tint:'var(--on-tint)' },
+  'Quebec':                { abbr:'QC', color:'var(--qc)', tint:'var(--qc-tint)' },
+  'Alberta':               { abbr:'AB', color:'var(--ab)', tint:'var(--ab-tint)' },
+  'British Columbia':      { abbr:'BC', color:'var(--bc)', tint:'var(--bc-tint)' },
+  'Nova Scotia':           { abbr:'NS', color:'var(--ns)', tint:'var(--ns-tint)' },
+  'Saskatchewan':          { abbr:'SK', color:'var(--sk)', tint:'var(--sk-tint)' },
+  'Prince Edward Island':  { abbr:'PE', color:'var(--pe)', tint:'var(--pe-tint)' },
+  'New Brunswick':         { abbr:'NB', color:'var(--nb)', tint:'var(--nb-tint)' },
+};
+function provColor(p){ return (PROV_CONFIG[p] && PROV_CONFIG[p].color) || 'var(--other)'; }
+function provTint(p){ return (PROV_CONFIG[p] && PROV_CONFIG[p].tint) || 'var(--other-tint)'; }
+function provAbbr(p){ return (PROV_CONFIG[p] && PROV_CONFIG[p].abbr) || p; }
+
+// ---------------- Category visual config ----------------
+const CAT_CONFIG = {
+  'Hospital':                       { color:'#0B1F3A', tint:'#E7EAF0', icon:'🏥' },
+  'Health Authority / Network':     { color:'#2D6A8F', tint:'#E5F0F5', icon:'🏛️' },
+  'Dental':                         { color:'#3D8361', tint:'#E7F2EC', icon:'🦷' },
+  'Clinic / Medical Group':         { color:'#7B5EA7', tint:'#F0EBF8', icon:'⚕️' },
+  'Emergency / Ambulance Services': { color:'#E0383E', tint:'#FDECEC', icon:'🚑' },
+  "Women's & Maternity":            { color:'#C9628E', tint:'#FBEAF1', icon:'🤱' },
+  'Anesthesia Group':               { color:'#5B7A9D', tint:'#E9EFF5', icon:'💉' },
+  'Imaging / Radiology':            { color:'#A88B2A', tint:'#F7F1DD', icon:'🩻' },
+  'Rehab / Physiotherapy':          { color:'#3D8361', tint:'#E7F2EC', icon:'🏃' },
+  'Wellness Centre':                { color:'#6E8C6A', tint:'#EBF1EA', icon:'🌿' },
+  'Pharmacy':                       { color:'#C97B3C', tint:'#FBEEE1', icon:'💊' },
+  'Cancer Centre':                  { color:'#B0584F', tint:'#F8EAE8', icon:'🎗️' },
+  'Other Healthcare Provider':      { color:'#6B7280', tint:'#EEEFF1', icon:'➕' },
+};
+function catColor(c){ return (CAT_CONFIG[c] && CAT_CONFIG[c].color) || '#6B7280'; }
+function catTint(c){ return (CAT_CONFIG[c] && CAT_CONFIG[c].tint) || '#EEEFF1'; }
+function catIcon(c){ return (CAT_CONFIG[c] && CAT_CONFIG[c].icon) || '➕'; }
+
+// ---------------- State ----------------
+let state = {
+  query: '',
+  province: null,
+  category: null,
+  sort: 'name'
+};
+
+// ---------------- Derived aggregates ----------------
+const provinceCounts = {};
+const categoryCounts = {};
+const cityAgg = {};
+RAW_DATA.forEach(r => {
+  provinceCounts[r.province] = (provinceCounts[r.province]||0) + 1;
+  categoryCounts[r.category] = (categoryCounts[r.category]||0) + 1;
+  const key = r.city + '|' + r.province;
+  if(!cityAgg[key]) cityAgg[key] = { city:r.city, province:r.province, lat:r.lat, lon:r.lon, count:0 };
+  cityAgg[key].count++;
+});
+const provinceList = Object.keys(provinceCounts).sort((a,b)=>provinceCounts[b]-provinceCounts[a]);
+const categoryList = Object.keys(categoryCounts).sort((a,b)=>categoryCounts[b]-categoryCounts[a]);
+
+document.getElementById('statTotal').textContent = RAW_DATA.length;
+document.getElementById('statCities').textContent = Object.keys(cityAgg).length;
+document.getElementById('statProv').textContent = provinceList.length;
+
+// ============================================================
+// QUICK FILTER STRIP (top categories as chips)
+// ============================================================
+function renderQuickFilters(){
+  const el = document.getElementById('quickFilters');
+  let html = `<span class="filter-label">Quick filter</span>`;
+  html += `<button class="chip ${!state.category && !state.province ? 'active':''}" data-action="reset">✦ All</button>`;
+  html += `<span class="chip-sep"></span>`;
+  categoryList.forEach(cat => {
+    const active = state.category === cat;
+    html += `<button class="chip ${active?'active':''}" data-cat="${escapeAttr(cat)}">
+      <span>${catIcon(cat)}</span> ${cat} <span style="opacity:.6;font-family:var(--mono);font-size:11px;">${categoryCounts[cat]}</span>
+    </button>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-cat');
+      state.category = (state.category === cat) ? null : cat;
+      renderAll();
+    });
+  });
+  el.querySelector('[data-action="reset"]').addEventListener('click', resetFilters);
+}
+
+// ============================================================
+// SIDEBAR: Province list
+// ============================================================
+function renderProvinceList(){
+  const el = document.getElementById('provList');
+  let html = '';
+  provinceList.forEach(p => {
+    const active = state.province === p;
+    html += `<div class="prov-row ${active?'active':''}" data-prov="${escapeAttr(p)}">
+      <span class="left"><span class="sw" style="background:${provColor(p)}"></span>${p}</span>
+      <span class="count">${provinceCounts[p]}</span>
+    </div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('[data-prov]').forEach(row => {
+    row.addEventListener('click', () => {
+      const p = row.getAttribute('data-prov');
+      state.province = (state.province === p) ? null : p;
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// SIDEBAR: Category list
+// ============================================================
+function renderCategoryList(){
+  const el = document.getElementById('catList');
+  let html = '';
+  categoryList.forEach(c => {
+    const active = state.category === c;
+    html += `<div class="cat-row ${active?'active':''}" data-cat2="${escapeAttr(c)}">
+      <span>${catIcon(c)} ${c}</span>
+      <span class="count">${categoryCounts[c]}</span>
+    </div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('[data-cat2]').forEach(row => {
+    row.addEventListener('click', () => {
+      const c = row.getAttribute('data-cat2');
+      state.category = (state.category === c) ? null : c;
+      renderAll();
+    });
+  });
+}
+
+function resetFilters(){
+  state.query = '';
+  state.province = null;
+  state.category = null;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('show');
+  renderAll();
+}
+document.getElementById('resetBtn').addEventListener('click', resetFilters);
+
+// ============================================================
+// SEARCH
+// ============================================================
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+let searchDebounce;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchDebounce);
+  const val = e.target.value;
+  searchClear.classList.toggle('show', val.length > 0);
+  searchDebounce = setTimeout(() => {
+    state.query = val.trim().toLowerCase();
+    renderAll();
+  }, 120);
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.classList.remove('show');
+  state.query = '';
+  renderAll();
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+  state.sort = e.target.value;
+  renderAll();
+});
+
+// ============================================================
+// FILTER + SORT LOGIC
+// ============================================================
+function getFiltered(){
+  let rows = RAW_DATA;
+  if(state.province) rows = rows.filter(r => r.province === state.province);
+  if(state.category) rows = rows.filter(r => r.category === state.category);
+  if(state.query){
+    const q = state.query;
+    rows = rows.filter(r =>
+      r.display_name.toLowerCase().includes(q) ||
+      r.city.toLowerCase().includes(q) ||
+      r.province.toLowerCase().includes(q) ||
+      r.address.toLowerCase().includes(q) ||
+      r.category.toLowerCase().includes(q) ||
+      provAbbr(r.province).toLowerCase() === q
+    );
+  }
+  const sortFn = {
+    name: (a,b) => a.display_name.localeCompare(b.display_name),
+    city: (a,b) => a.city.localeCompare(b.city) || a.display_name.localeCompare(b.display_name),
+    province: (a,b) => a.province.localeCompare(b.province) || a.display_name.localeCompare(b.display_name),
+    category: (a,b) => a.category.localeCompare(b.category) || a.display_name.localeCompare(b.display_name),
+  }[state.sort];
+  return [...rows].sort(sortFn);
+}
+
+// ============================================================
+// RESULTS GRID
+// ============================================================
+function renderResults(){
+  const rows = getFiltered();
+  document.getElementById('resultCount').textContent = rows.length;
+  const grid = document.getElementById('resultsGrid');
+
+  if(rows.length === 0){
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="big">🔍</div>
+        <h4>No facilities match that search</h4>
+        <p>Try a different city, province, or facility name.</p>
+        <button class="btn btn-primary" id="emptyResetBtn" style="margin:0 auto;">Clear filters</button>
+      </div>`;
+    document.getElementById('emptyResetBtn').addEventListener('click', resetFilters);
+    return;
+  }
+
+  grid.innerHTML = rows.map((r, i) => {
+    const idx = RAW_DATA.indexOf(r);
+    const delay = Math.min(i * 18, 360);
+    return `
+    <article class="card" data-idx="${idx}" tabindex="0" style="animation-delay:${delay}ms">
+      <span class="prov-pin">${provAbbr(r.province)}</span>
+      <div class="card-top">
+        <span class="card-badge" style="background:${catTint(r.category)};color:${catColor(r.category)}">${catIcon(r.category)} ${r.category}</span>
+      </div>
+      <h4>${escapeHtml(r.display_name)}</h4>
+      <div class="addr">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>${escapeHtml(r.address)}, ${escapeHtml(r.city)}, ${escapeHtml(r.province)}</span>
+      </div>
+      <div class="card-foot">
+        <a class="foot-directions" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address + ' ' + r.city + ' ' + r.province + ' Canada')}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l-5.447-2.724A1 1 0 013 14.382V3.618a1 1 0 011.447-.894L9 5m0 13l6-3m-6-13l6 3m0 13V5m0 0l5.447-2.724A1 1 0 0121 3.618v10.764a1 1 0 01-.553.894L15 18"/></svg>
+          Directions
+        </a>
+        <a class="foot-copy" href="#" data-copy-idx="${idx}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy address
+        </a>
+      </div>
+    </article>`;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if(e.target.closest('a')) return;
+      openModal(parseInt(card.getAttribute('data-idx')));
+    });
+    card.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') openModal(parseInt(card.getAttribute('data-idx')));
+    });
+  });
+  grid.querySelectorAll('[data-copy-idx]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const r = RAW_DATA[parseInt(btn.getAttribute('data-copy-idx'))];
+      const text = `${r.display_name}\n${r.address}, ${r.city}, ${r.province}, Canada`;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✓ Copied';
+        setTimeout(() => { btn.innerHTML = orig; }, 1400);
+      });
+    });
+  });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(idx){
+  const r = RAW_DATA[idx];
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+    <span class="card-badge" style="background:${catTint(r.category)};color:${catColor(r.category)}">${catIcon(r.category)} ${r.category}</span>
+    <h3>${escapeHtml(r.display_name)}</h3>
+    <div class="modal-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div><span class="label">Address</span>${escapeHtml(r.address)}, ${escapeHtml(r.city)}, ${escapeHtml(r.province)}</div>
+    </div>
+    <div class="modal-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+      <div><span class="label">Province</span>${escapeHtml(r.province)} (${provAbbr(r.province)})</div>
+    </div>
+    <div class="modal-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <div><span class="label">Category</span>${escapeHtml(r.category)}</div>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-primary" style="justify-content:center;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address + ' ' + r.city + ' ' + r.province + ' Canada')}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l-5.447-2.724A1 1 0 013 14.382V3.618a1 1 0 011.447-.894L9 5m0 13l6-3m-6-13l6 3m0 13V5m0 0l5.447-2.724A1 1 0 0121 3.618v10.764a1 1 0 01-.553.894L15 18"/></svg>
+        Get directions
+      </a>
+      <button class="btn btn-ghost" style="justify-content:center; color:var(--ink-soft); background:var(--paper); border-color:var(--line);" id="modalCopyBtn">Copy address</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('modalCopyBtn').addEventListener('click', () => {
+    const text = `${r.display_name}\n${r.address}, ${r.city}, ${r.province}, Canada`;
+    navigator.clipboard.writeText(text);
+    const b = document.getElementById('modalCopyBtn');
+    b.textContent = '✓ Copied to clipboard';
+    setTimeout(()=> b.textContent='Copy address', 1400);
+  });
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'modalOverlay') closeModal();
+});
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+// ============================================================
+// CANADA MAP (bubble map by city, positioned on a simplified
+// equirectangular-ish projection tuned for Canada's populated south)
+// ============================================================
+function project(lat, lon){
+  // Tuned linear projection for Canada's populated southern band.
+  // Longitude range pulled in on the east to spread the dense ON/QC cluster.
+  const minLon = -130, maxLon = -58;
+  const minLat = 41,  maxLat = 60;
+  const x = ((lon - minLon) / (maxLon - minLon)) * 600;
+  const y = (1 - (lat - minLat) / (maxLat - minLat)) * 380;
+  return [x, y];
+}
+
+function renderMap(){
+  const svg = document.getElementById('canada-map');
+  const cities = Object.values(cityAgg);
+  const maxCount = Math.max(...cities.map(c=>c.count));
+
+  let html = `<defs>
+    <radialGradient id="bgGlow" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1A3358"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="600" height="380" rx="14" fill="url(#bgGlow)"/>`;
+
+  // faint lat/lon grid for texture
+  for(let i=0;i<=600;i+=60){ html += `<line x1="${i}" y1="0" x2="${i}" y2="380" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`; }
+  for(let j=0;j<=380;j+=48){ html += `<line x1="0" y1="${j}" x2="600" y2="${j}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`; }
+
+  // border outline hint (rounded frame already via rect)
+  html += `<text x="300" y="26" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="11" letter-spacing="2" fill="rgba(255,255,255,0.35)">CANADA — FACILITY DENSITY</text>`;
+
+  cities.sort((a,b)=>b.count-a.count).forEach(c => {
+    const [x,y] = project(c.lat, c.lon);
+    const r = 4 + (c.count / maxCount) * 16;
+    const varName = provColor(c.province).match(/--[\w-]+/)[0];
+    const colorVal = getComputedStyle(document.documentElement).getPropertyValue(varName).trim() || '#E0383E';
+    html += `<g class="city-bubble" data-city="${escapeAttr(c.city)}" data-prov="${escapeAttr(c.province)}" style="cursor:pointer;">
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${colorVal}" opacity="0.85" class="map-dot" data-r="${r}"/>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${colorVal}" stroke-width="1.5" opacity="0.4"/>
+      <title>${c.city}, ${provAbbr(c.province)} — ${c.count} facilit${c.count===1?'y':'ies'}</title>
+    </g>`;
+  });
+
+  // Labels for top cities — placed with manual offsets to avoid collisions
+  const labelOffsets = {
+    'Toronto':       {dx:6,  dy:16, anchor:'start'},
+    'Montreal':      {dx:14, dy:-2, anchor:'start'},
+    'Ottawa':        {dx:-12,dy:-2, anchor:'end'},
+    'Quebec City':   {dx:12, dy:-2, anchor:'start'},
+    'Vancouver':     {dx:-2, dy:14, anchor:'middle'},
+    'London':        {dx:-10,dy:6, anchor:'end'},
+    'Calgary':       {dx:10, dy:0, anchor:'start'},
+    'Edmonton':      {dx:10, dy:0, anchor:'start'},
+    'Mississauga':   {dx:-6, dy:-10, anchor:'end'},
+    'Halifax':       {dx:10, dy:2, anchor:'start'},
+  };
+  const labeled = cities.slice(0, 9);
+  labeled.forEach(c => {
+    const [x,y] = project(c.lat, c.lon);
+    const r = 4 + (c.count / maxCount) * 16;
+    const o = labelOffsets[c.city] || {dx:0, dy:-(r+6), anchor:'middle'};
+    const lx = x + (o.anchor==='start' ? r + 4 : o.anchor==='end' ? -(r+4) : 0) + (o.dx||0);
+    const ly = y + (o.dy || 0) + 3;
+    html += `<text x="${lx}" y="${ly}" text-anchor="${o.anchor}" font-family="Barlow Condensed" font-weight="600" font-size="10.5" fill="rgba(255,255,255,0.9)" style="paint-order:stroke;stroke:#0B1F3A;stroke-width:2.5px;stroke-linejoin:round;">${c.city}</text>`;
+  });
+
+  svg.innerHTML = html;
+
+  svg.querySelectorAll('.city-bubble').forEach(g => {
+    g.addEventListener('click', () => {
+      const city = g.getAttribute('data-city');
+      const prov = g.getAttribute('data-prov');
+      state.province = prov;
+      state.query = city.toLowerCase();
+      searchInput.value = city;
+      searchClear.classList.add('show');
+      renderAll();
+      document.getElementById('main').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function escapeAttr(s){ return escapeHtml(s); }
+
+// ============================================================
+// MASTER RENDER
+// ============================================================
+function renderAll(){
+  renderQuickFilters();
+  renderProvinceList();
+  renderCategoryList();
+  renderResults();
+}
+
+// ============================================================
+// COUNT-UP STATS (respects reduced motion)
+// ============================================================
+function countUp(el, target, dur=900){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = target; return; }
+  const start = performance.now();
+  function tick(now){
+    const t = Math.min((now - start)/dur, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(eased * target);
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+renderMap();
+renderAll();
+
+countUp(document.getElementById('statTotal'), RAW_DATA.length);
+countUp(document.getElementById('statCities'), Object.keys(cityAgg).length);
+countUp(document.getElementById('statProv'), provinceList.length);
+
+</script>
+</body>
+</html>
